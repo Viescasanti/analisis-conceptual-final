@@ -1,0 +1,139 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Análisis Conceptual — Apunte del final</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f1ea;--card:#fcfbf7;--ink:#1b2129;--soft:#59616b;--line:#d8d2c3;--mark:#f6e7ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px}
+.cover{padding-top:64px;padding-bottom:30px}
+h1{font:900 clamp(42px,8vw,76px)/.98 Fraunces,Georgia,serif;letter-spacing:-.025em}
+h1 em{display:block;font-weight:500;color:#9a4021}
+.lead{margin-top:18px;color:var(--soft);max-width:58ch}
+.lead strong{color:var(--ink)}
+.key{margin-top:10px;font-size:15px;color:var(--soft)}
+.fuera{margin-top:10px;font-size:14px;color:var(--soft);max-width:66ch}
+.c{background:#fbf1c9;border-radius:3px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.index{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+.index a{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:12px;background:var(--ac);color:#fff;text-decoration:none;transition:transform .16s}
+.index a:hover{transform:translateY(-3px)}
+.index i{font:900 34px/1 Fraunces,serif}
+.index span{font-size:14px;line-height:1.25;font-weight:700}
+.index small{font-size:12px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;align-items:center;justify-content:space-between}
+nav b{font:600 15px Fraunces,serif;margin-right:auto}
+nav a{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;color:var(--ac);border:2px solid var(--ac)}
+nav a:hover,nav a.on{background:var(--ac);color:#fff}
+section{padding-top:56px}
+.uh{display:flex;gap:20px;align-items:center;padding-bottom:16px;margin-bottom:20px;border-bottom:3px solid var(--ac)}
+.num{font:900 88px/.8 Fraunces,serif;color:var(--ac)}
+h2{font:600 clamp(26px,4.6vw,38px)/1.1 Fraunces,serif;letter-spacing:-.01em}
+.badge{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;background:var(--mark);padding:2px 10px;border-radius:99px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:14px}
+.q header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:10px}
+h3{font:600 21px/1.3 Fraunces,serif;color:var(--ac)}
+.pts{flex:none;font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pts b{color:var(--ink);font-size:14px}
+.a p+p,.a ul+p,.a ol+p,.a table,.a p+ul,.a p+ol,.a table+p{margin-top:10px}
+.a ul,.a ol{list-style:none;margin-top:6px;counter-reset:n}
+.a li{position:relative;padding:4px 0 4px 34px}
+.a ul li::before{content:"";position:absolute;left:10px;top:.95em;width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.a ol li{counter-increment:n}
+.a ol li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:50%;background:var(--ac);color:#fff;font:700 12px/23px "Atkinson Hyperlegible",sans-serif;text-align:center}
+.a b{font-weight:700}
+.warn{margin-top:10px;font-size:15px;border-left:3px solid #a63d2f;padding:4px 0 4px 12px;color:#5a2a22}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px Fraunces,serif;color:var(--ac);border-bottom:2px solid var(--ac)}
+td:first-child{font-weight:700;color:var(--soft)}
+footer{height:60px}
+@media(max-width:640px){body{font-size:16px}.index{grid-template-columns:repeat(2,1fr)}nav b{display:none}nav a{width:32px;height:32px}.q{padding:18px 16px}.num{font-size:64px}table{font-size:13px}th,td{padding:6px 4px}}
+@page{size:A4;margin:12mm 13mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.42}.wrap{max-width:none;padding:0}
+ nav,footer{display:none}.cover{padding-top:0;padding-bottom:4px}h1{font-size:30pt}h1 em{display:inline}
+ .index{margin-top:12px;gap:6px}.index a{padding:8px;gap:6px}.index i{font-size:18pt}.index span{font-size:8.5pt}
+ section{padding-top:14px}.uh{margin-bottom:8px;padding-bottom:6px;break-after:avoid}.num{font-size:36pt}h2{font-size:17pt}
+ .q{padding:9px 13px;margin-bottom:7px;break-inside:avoid;border-radius:8px;background:#fff}.q header{margin-bottom:4px}h3{font-size:12pt}
+ .a li{padding-top:1px;padding-bottom:1px;padding-left:26px}.a ol li::before{width:17px;height:17px;line-height:17px;top:2px;font-size:8pt}
+ .a ul li::before{left:8px}.a p+p,.a ul+p,.a ol+p,.a table{margin-top:5px}table{font-size:9.5pt}th,td{padding:3px 6px}
+}
+</style></head><body>
+<div class="wrap cover"><h1>Análisis Conceptual <em>Apunte del final</em></h1>
+<p class="lead">Los <strong>5 puntos</strong> del último final que tomó la profesora (diciembre 2026), en su orden. <strong>100 puntos</strong>; en el punto 4 se eligen 2 temas: <strong>Oralidad y escritura + Coherencia</strong>.</p>
+<p class="key">Sin marca: tus apuntes. <span class="c">Con resaltado: completado con las filminas de la profesora (se dio en clase, no está en tus hojas).</span></p>
+<p class="fuera"><b>No entra:</b> signo lingüístico · lenguaje, lengua y habla · géneros discursivos · competencias comunicativas · lectos y registros · características y condiciones del texto · Teoría de la Enunciación · van Dijk · cohesión.</p>
+<div class="index"><a href="#p1" style="--ac:#1f4e79"><i>1</i><span>Comunicación y cultura</span><small>20 pts</small></a><a href="#p2" style="--ac:#9a4021"><i>2</i><span>Texto y paratextos</span><small>25 pts</small></a><a href="#p3" style="--ac:#2d6a45"><i>3</i><span>Función y secuencia</span><small>25 pts</small></a><a href="#p4" style="--ac:#6d2f63"><i>4</i><span>Oralidad y coherencia</span><small>20 pts</small></a><a href="#p5" style="--ac:#8a2f3c"><i>5</i><span>La materia y Marketing</span><small>10 pts</small></a></div></div>
+<nav><div class="wrap"><b>Punto</b><a href="#p1" style="--ac:#1f4e79" aria-label="Punto 1">1</a><a href="#p2" style="--ac:#9a4021" aria-label="Punto 2">2</a><a href="#p3" style="--ac:#2d6a45" aria-label="Punto 3">3</a><a href="#p4" style="--ac:#6d2f63" aria-label="Punto 4">4</a><a href="#p5" style="--ac:#8a2f3c" aria-label="Punto 5">5</a></div></nav>
+<main class="wrap">
+
+<section id="p1" style="--ac:#1f4e79"><div class="uh"><span class="num">1</span><div><h2>Comunicación y cultura</h2><span class="badge">«Definir Comunicación y Cultura. D. Wolton» · 20 pts</span></div></div>
+<article class="q"><header><h3>Comunicación (Dominique Wolton)</h3><span class="pts"><b>10</b> pts</span></header><div class="a"><p>El proceso por el cual las personas y los grupos <b>expresan, intercambian y comparten sentidos</b> para <b>vincularse, representarse y actuar en sociedad</b>.</p>
+<p>Dio inicio a la cultura de Occidente y a la democracia; incluye radio, TV y medios masivos, que vincularon comunicación y sociedad durante un siglo.</p></div></article>
+<article class="q"><header><h3>Cultura</h3><span class="pts"><b>10</b> pts</span></header><div class="a"><p>Idea de <b>civilización</b> integrada por <b>valores, representaciones, símbolos y patrimonios</b>, compartidos por una <b>comunidad</b> en un <b>momento de la historia</b>.</p>
+<p><b>Ítems de la cultura:</b></p><ul><li>Valores, representaciones, símbolos y patrimonios.</li><li>El vivir y los estilos.</li><li>Saberes cotidianos.</li><li>Las imágenes y los mitos.</li></ul>
+<p class="warn">Nombrá a Wolton (la consigna lo pide). Son dos conceptos: con uno solo, máximo 10.</p></div></article>
+</section>
+
+<section id="p2" style="--ac:#9a4021"><div class="uh"><span class="num">2</span><div><h2>Texto, paratextos, soporte, portador y formato</h2><span class="badge">Conceptualizar + identificarlos en el texto · 25 pts</span></div></div>
+<article class="q"><header><h3>Texto</h3><span class="pts">concepto</span></header><div class="a"><p>Cualquier <b>manifestación verbal y completa</b> que se produzca en una <b>comunicación</b>.</p>
+<p><b>Bernárdez (1982)</b>, si querés sumar: unidad lingüística comunicativa fundamental, resultado de la actividad verbal humana; caracterizada por su <b>cierre semántico, comunicativo y coherencia</b>.</p></div></article>
+<article class="q"><header><h3>Paratexto</h3><span class="pts">concepto</span></header><div class="a"><p>Elementos que acompañan al texto y dan <b>información adicional orientativa previa a la lectura</b>. Son icónicos y verbales.</p>
+<ol><li><b>Icónicos:</b> tienen que ver con las imágenes (dibujos, gráficos, fotografías).</li><li><b>Verbales:</b> tienen que ver con la palabra escrita (título, autor, índice, epígrafe<span class="c">; en una nota periodística también copete, volanta, fecha y sección</span>).</li></ol></div></article>
+<article class="q"><header><h3>Soporte, portador y formato</h3><span class="pts">concepto</span></header><div class="a"><table><tr><th></th><th>Qué es</th><th>Ejemplos</th></tr>
+<tr><td>Soporte</td><td>Material físico usado para reproducir un texto</td><td>papel, pantalla, arcilla, papiro, pergamino</td></tr>
+<tr><td>Portador</td><td><span class="c">Objeto que contiene el texto y lo hace circular</span></td><td>libro, revista, diario, página web, portal de noticias</td></tr>
+<tr><td>Formato</td><td>Disposición del texto, su distribución en el soporte</td><td>carta, receta, periodístico, publicitario</td></tr></table>
+<p class="warn">Soporte = el material (pantalla). Portador = el medio que lo hace circular (el portal web del diario). Nunca «internet» como portador.</p></div></article>
+<article class="q"><header><h3>Cómo identificarlos en el texto</h3><span class="pts">práctica</span></header><div class="a"><ol><li>Anotá todo lo que no es el cuerpo, de arriba hacia abajo: medio, sección, título, copete, autor, fecha, imagen, epígrafe.</li><li>Separalos en <b>verbales</b> (copiá el texto entre comillas) e <b>icónicos</b> (describí la imagen).</li><li><b>Soporte:</b> ¿de qué material es? <b>Portador:</b> ¿qué medio lo hace circular? <b>Formato:</b> ¿cómo está distribuido?</li></ol></div></article>
+</section>
+
+<section id="p3" style="--ac:#2d6a45"><div class="uh"><span class="num">3</span><div><h2>Función del lenguaje y secuencia textual</h2><span class="badge">Identificar la que predomina + justificar + extraer ejemplos · 25 pts</span></div></div>
+<article class="q"><header><h3>Funciones del lenguaje (Jakobson)</h3><span class="pts">concepto</span></header><div class="a"><p>Las <b>finalidades del uso de la lengua</b>; cada función se relaciona con un <b>elemento del esquema de la comunicación</b>.</p>
+<table><tr><th>Función</th><th>Centrada en</th><th>Intención</th></tr>
+<tr><td>Referencial</td><td>Referente</td><td>Informar: datos, hechos e ideas (textos científicos, expositivos)</td></tr>
+<tr><td>Apelativa o conativa</td><td>Receptor</td><td>Influir para que actúe o piense de cierta manera (publicidad, discurso político)</td></tr>
+<tr><td>Emotiva o expresiva</td><td>Emisor</td><td>Expresar la propia interioridad (conversación, carta íntima)</td></tr>
+<tr><td>Fática</td><td>Canal</td><td>Mantener abierto el canal de comunicación</td></tr>
+<tr><td>Poética</td><td>Mensaje</td><td>Crear el mensaje por el mensaje mismo (textos literarios)</td></tr>
+<tr><td>Metalingüística</td><td>Código</td><td>El lenguaje habla de sí con el mismo código</td></tr></table>
+<p><b>Marín:</b> son abstracción teórica; cada texto vehiculiza <b>varias funciones pero predomina una</b>.</p></div></article>
+<article class="q"><header><h3>Secuencias textuales</h3><span class="pts">concepto</span></header><div class="a"><p><span class="c">Según <b>J. M. Adams</b>, son <b>unidades mínimas de composición textual</b>: conjuntos de enunciados con una <b>organización interna propia</b> que permite reconocerlas.</span></p>
+<ul><li><span class="c">Se descomponen en partes; dependen del texto y a la vez se pueden aislar de él.</span></li><li><span class="c">Se combinan jerárquicamente: un texto tiene varias, <b>pero siempre hay una que predomina</b>.</span></li><li><span class="c"><b>Dominante</b> (la de mayor presencia) · <b>envolvente</b> (el marco del texto) · <b>incrustada</b> (las que aparecen dentro de otra).</span></li></ul></div></article>
+<article class="q"><header><h3>Las cinco secuencias</h3><span class="pts">concepto</span></header><div class="a"><table><tr><th>Secuencia</th><th>Rasgo principal</th><th>Ejemplos</th></tr>
+<tr><td>Narrativa</td><td><span class="c">Sucesión temporal y causal de acciones atribuidas a sujetos; transforma un estado inicial; usa pretéritos</span></td><td><span class="c">novela, crónica, noticia, cuento</span></td></tr>
+<tr><td>Descriptiva</td><td><span class="c">Rasgos salientes de un objeto, persona, paisaje o acción; partes coordinadas y yuxtapuestas, sin jerarquía causal</span></td><td><span class="c">catálogo, receta, definición de diccionario</span></td></tr>
+<tr><td>Expositiva-explicativa</td><td><span class="c">Responde a una pregunta y hace comprender algo que se desconoce; asimetría experto-lego</span></td><td><span class="c">respuesta de parcial, informe, artículo científico</span></td></tr>
+<tr><td>Argumentativa</td><td><span class="c">Oposición de posturas ante algo controvertido; tesis + razones + refutación; busca convencer o persuadir</span></td><td><span class="c">nota de opinión, debate, ensayo, publicidad</span></td></tr>
+<tr><td>Conversacional-dialogal</td><td><span class="c">Alternancia de voces y turnos de palabra; pronombres personales</span></td><td><span class="c">obra de teatro, entrevista</span></td></tr></table>
+<p class="warn">Son cinco (no hay «instructiva»). Y la función es «referencial», nunca «informativa».</p></div></article>
+<article class="q"><header><h3>Cómo responder el punto 3</h3><span class="pts">práctica</span></header><div class="a"><ol><li><b>¿En qué pone el acento el texto?</b> Referente, receptor, emisor, canal, mensaje o código → <b>función</b>.</li><li><b>¿Qué hace el texto?</b> Cuenta, describe, explica, argumenta o alterna voces → <b>secuencia</b>.</li><li>Nombrá las dos con su <b>término técnico</b>.</li><li>Justificá con la teoría: «se centra en el ___ y busca ___».</li><li><b>Dos citas entre comillas</b> para cada una (sin cita, esa parte vale 0).</li><li>Cerrá: «aparecen otras, pero <b>predomina</b> la ___».</li></ol>
+<p><span class="c"><b>Final de julio (el libro y la casete):</b> función <b>conativa</b> (la profesora la dio por buena), secuencia <b>argumentativa</b>; la profesora marcó mal «descriptiva».</span></p></div></article>
+</section>
+
+<section id="p4" style="--ac:#6d2f63"><div class="uh"><span class="num">4</span><div><h2>Oralidad y escritura · Coherencia</h2><span class="badge">Elegir 2 de 4 · 20 pts (10 cada uno)</span></div></div>
+<article class="q"><header><h3>Diferencias entre oralidad y escritura</h3><span class="pts"><b>10</b> pts</span></header><div class="a"><table><tr><th>Oralidad</th><th>Escritura</th></tr>
+<tr><td>Se aprende día a día</td><td>Se aprende con enseñanza formal</td></tr>
+<tr><td>Flexible, menos normas</td><td>Más normativa y controlada</td></tr>
+<tr><td>Usa palabras + gestos</td><td>Solo palabras</td></tr>
+<tr><td>Canal auditivo</td><td>Canal visual</td></tr>
+<tr><td>Desaparece al decirse</td><td>Permanece en el tiempo</td></tr>
+<tr><td>Espontánea, no se corrige</td><td>Planificada, se corrige</td></tr>
+<tr><td>Apoyada en la entonación</td><td>Sin apoyo gestual</td></tr>
+<tr><td>Interacción directa</td><td>Sin interacción directa</td></tr>
+<tr><td>Inmediata (aquí y ahora)</td><td>Demorada (tiempo-espacio)</td></tr>
+<tr><td>Menos precisa</td><td>Más precisa</td></tr></table></div></article>
+<article class="q"><header><h3>La coherencia textual</h3><span class="pts"><b>4</b> pts</span></header><div class="a"><p><span class="c">La coherencia es la <b>propiedad que define a un texto</b>. Un texto no es una suma de oraciones y párrafos sueltos: tiene que haber <b>sentido y relación</b> entre sus oraciones y debe <b>adecuarse a la situación comunicativa</b>. Así se interpreta <b>como una unidad</b>.</span></p>
+<p><span class="c">Se relaciona con la <b>cantidad, calidad y disposición de la información</b>.</span></p></div></article>
+<article class="q"><header><h3>Las reglas de la coherencia</h3><span class="pts"><b>6</b> pts</span></header><div class="a"><ol><li><span class="c"><b>Reiteración:</b> las ideas se relacionan con el tema principal.</span></li><li><span class="c"><b>Progresión:</b> la información avanza; cada parte retoma el tema y aporta algo nuevo.</span></li><li><span class="c"><b>Distribución:</b> la información se ordena según su importancia y sus relaciones (causa-consecuencia, antes-después).</span></li><li><span class="c"><b>No contradicción:</b> lo nuevo no contradice lo dicho antes.</span></li><li><span class="c"><b>Información necesaria:</b> el texto trae todo lo que el lector necesita para comprenderlo.</span></li></ol>
+<p class="warn">Al empezar el punto 4, escribí cuáles dos temas elegiste.</p></div></article>
+</section>
+
+<section id="p5" style="--ac:#8a2f3c"><div class="uh"><span class="num">5</span><div><h2>La materia y el Marketing</h2><span class="badge">Opinión fundada · 10 pts</span></div></div>
+<article class="q"><header><h3>¿Qué aportes tiene Análisis Conceptual para un Lic. en Marketing?</h3><span class="pts"><b>10</b> pts</span></header><div class="a"><p>Postura clara + fundamento + <b>al menos dos conceptos de la materia con su nombre técnico</b>. Anclajes:</p>
+<ul><li><b>Comunicación (Wolton):</b> la marca comparte sentidos para vincularse con su público; <b>cultura:</b> se inserta en los valores y símbolos de una comunidad.</li><li><b>Función apelativa o conativa:</b> la de la publicidad; influye sobre el receptor.</li><li><span class="c"><b>Secuencia argumentativa:</b> busca convencer o persuadir.</span></li><li><b>Paratexto, soporte, portador y formato:</b> decisiones al diseñar una pieza.</li><li><span class="c"><b>Coherencia:</b> el mensaje de marca mantiene el tema, suma información y no se contradice.</span></li></ul></div></article>
+</section>
+</main><footer></footer>
+<script>const l=[...document.querySelectorAll('nav a')];const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)l.forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('section').forEach(s=>o.observe(s))</script></body></html>
